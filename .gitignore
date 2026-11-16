@@ -1,0 +1,41 @@
+# Dependencias
+node_modules/
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+expo-env.d.ts
+
+# Variables de entorno (NUNCA subir; usa .env.example como plantilla)
+.env
+.env.*
+!.env.example
+
+# Builds nativos generados (se regeneran con `expo prebuild`) y binarios
+android/
+ios/
+*.apk
+*.aab
+*.ipa
+
+# Credenciales y firmas
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Logs y sistema
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
