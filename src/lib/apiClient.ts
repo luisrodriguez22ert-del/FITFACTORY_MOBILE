@@ -1,6 +1,6 @@
 import axios from 'axios';
-import { getToken } from './auth/storage';
 import { useAuthStore } from '../store/authStore';
+import { getToken } from './auth/storage';
 
 /**
  * URL del backend.
@@ -12,7 +12,7 @@ const BASE_URL =
   process.env.EXPO_PUBLIC_API_URL || 'https://fitfactorybackend.onrender.com/api';
 
 // Render (plan gratuito) tarda 30–60 s en despertar tras estar inactivo.
-const TIMEOUT_MS = 30000;
+const TIMEOUT_MS = 60000;
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 3000;
 

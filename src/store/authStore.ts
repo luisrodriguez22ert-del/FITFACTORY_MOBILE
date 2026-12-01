@@ -1,12 +1,12 @@
-import { create } from 'zustand';
 import { router } from 'expo-router';
+import { create } from 'zustand';
 import {
-  saveToken,
-  getToken,
-  removeToken,
   getStoredItem,
-  setStoredItem,
+  getToken,
   removeStoredItem,
+  removeToken,
+  saveToken,
+  setStoredItem,
 } from '../lib/auth/storage';
 import type { SessionUser } from '../types/auth';
 

@@ -7,10 +7,10 @@ import {
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
-  Alert,
   ActivityIndicator,
   StatusBar,
 } from 'react-native';
+import { Alert } from '../../lib/alert';
 import { Ionicons } from '@expo/vector-icons';
 import type { RutinaDTO } from '../../types/rutinas.types';
 import type { ResumenSesionDTO } from '../../types/entrenamiento.types';

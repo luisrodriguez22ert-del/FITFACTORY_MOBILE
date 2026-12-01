@@ -1,18 +1,17 @@
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import {
+  Dimensions,
+  Image,
+  ImageBackground,
+  StatusBar,
   StyleSheet,
   Text,
-  View,
   TouchableOpacity,
-  ImageBackground,
-  Image,
-  StatusBar,
-  Dimensions,
+  View,
 } from 'react-native';
-import { router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 const { width, height } = Dimensions.get('window');
 
@@ -68,11 +67,6 @@ export default function LoginScreen() {
 
       {/* ─── CONTENIDO PRINCIPAL (flotante sobre todo) ─── */}
       <View style={styles.content}>
-
-        {/* Ícono de configuración — absoluto, fuera del flujo */}
-        <TouchableOpacity style={styles.settingsBtn} activeOpacity={0.7}>
-          <Ionicons name="settings-outline" size={24} color="rgba(255,255,255,0.85)" />
-        </TouchableOpacity>
 
         {/* Logo: pegado arriba */}
         <View style={[styles.logoArea, { paddingTop: insets.top + 6 }]}>
