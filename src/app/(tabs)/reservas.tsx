@@ -21,13 +21,23 @@ import type { ClaseDTO, ReservaDTO } from '../../types/reservas.types';
 
 const { width } = Dimensions.get('window');
 
-const CATEGORIAS = ['Todas', 'Funcional', 'Spinning', 'Cross Training', 'Musculación', 'Yoga'];
+// El panel web guarda la categoría con estos valores; aquí se muestran con el mismo nombre que ve el admin.
+const NOMBRE_CATEGORIA: Record<string, string> = {
+  Funcional: 'Funcional / HIIT',
+  Cardio: 'Cardio / Spinning',
+  Fuerza: 'Fuerza / Cross',
+  Mente: 'Yoga / Pilates',
+};
 
 export default function ReservasScreen() {
   const insets = useSafeAreaInsets();
   const [categoriaActiva, setCategoriaActiva] = useState('Todas');
   
   const [clases, setClases] = useState<ClaseDTO[]>([]);
+
+  // Las categorías salen de las clases que programa el panel web (Cardio, Fuerza, Mente...),
+  // así los filtros siempre coinciden con los datos reales.
+  const categorias = ['Todas', ...Array.from(new Set(clases.map((c) => c.categoria)))];
   const [misReservas, setMisReservas] = useState<ReservaDTO[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -186,7 +196,7 @@ export default function ReservasScreen() {
       <View style={styles.filtrosContainer}>
         <FlatList
           horizontal
-          data={CATEGORIAS}
+          data={categorias}
           keyExtractor={(item) => item}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
@@ -197,7 +207,7 @@ export default function ReservasScreen() {
                 style={[styles.chipFiltro, isActive && styles.chipActivo]}
                 onPress={() => setCategoriaActiva(item)}
               >
-                <Text style={[styles.chipText, isActive && styles.chipTextActivo]}>{item}</Text>
+                <Text style={[styles.chipText, isActive && styles.chipTextActivo]}>{NOMBRE_CATEGORIA[item] ?? item}</Text>
               </TouchableOpacity>
             );
           }}
